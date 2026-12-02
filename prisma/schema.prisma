@@ -1,0 +1,164 @@
+// Prisma Schema for ResumeAI
+// Database: PostgreSQL (Neon / Supabase / Vercel Postgres / Local)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Plan {
+  FREE
+  PRO
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum NotificationType {
+  WELCOME_EMAIL
+  WELCOME_WHATSAPP
+  BILL_RECEIPT_EMAIL
+  BILL_RECEIPT_WHATSAPP
+  RESUME_DELIVERY_EMAIL
+  RESUME_DELIVERY_WHATSAPP
+}
+
+// 1. USER TABLE (Stores Name, Email, Phone, Plan)
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  phone         String?   @unique
+  phoneVerified DateTime?
+  image         String?
+  passwordHash  String?
+  plan          Plan      @default(FREE)
+  role          String    @default("USER")
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  resumes       Resume[]
+  payments      Payment[]
+  notifications NotificationLog[]
+
+  @@index([email])
+  @@index([phone])
+}
+
+// 2. NEXTAUTH OAUTH ACCOUNTS (Google, GitHub)
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+// 3. NEXTAUTH SESSIONS
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// 4. RESUMES TABLE (Stores user resume documents and settings)
+model Resume {
+  id               String   @id @default(cuid())
+  userId           String
+  title            String   @default("My Resume")
+  template         String   @default("default_v1")
+  templateSettings Json?
+  personalInfo     Json?
+  experiences      Json?
+  education        Json?
+  skills           Json?
+  projects         Json?
+  isPublic         Boolean  @default(false)
+  shareToken       String?  @unique
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, updatedAt])
+}
+
+// 5. PAYMENTS & SUBSCRIPTIONS TABLE (Stores ₹9 Pro orders and invoices)
+model Payment {
+  id            String        @id @default(cuid())
+  userId        String
+  orderId       String        @unique
+  paymentId     String?       @unique
+  amount        Int           @default(9) // ₹9 INR
+  currency      String        @default("INR")
+  status        PaymentStatus @default(SUCCESS)
+  method        String?       // UPI, CARD, NETBANKING
+  invoiceNumber String        @unique
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([paymentId])
+  @@index([status, createdAt])
+}
+
+// 6. NOTIFICATION AUDIT LOG (Email and WhatsApp audit trail)
+model NotificationLog {
+  id        String           @id @default(cuid())
+  userId    String?
+  type      NotificationType
+  recipient String           // Email address or phone number
+  status    String           // "SENT", "DELIVERED", "FAILED", "SIMULATED"
+  payload   Json?
+
+  sentAt    DateTime         @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([recipient])
+}
+

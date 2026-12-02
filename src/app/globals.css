@@ -1,0 +1,675 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #eff6ff;
+  --accent-foreground: #1d4ed8;
+  --border: #e2e8f0;
+  --ring: #2563eb;
+  color-scheme: light;
+}
+
+.dark, [data-theme="dark"] {
+  --background: #090d16;
+  --foreground: #f8fafc;
+  --card: #0f172a;
+  --card-foreground: #f8fafc;
+  --surface-elevated: #162032;
+  --surface-interactive: #1e293b;
+  --surface-input: #0b1120;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #162032;
+  --muted-foreground: #cbd5e1;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #1e3a8a;
+  --accent-foreground: #bfdbfe;
+  --accent-text: #818cf8;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --ring: #3b82f6;
+  --info-surface: rgba(30, 58, 138, 0.35);
+  --info-border: rgba(59, 130, 246, 0.45);
+  --info-text: #93c5fd;
+  --success-surface: rgba(6, 78, 59, 0.38);
+  --success-border: rgba(16, 185, 129, 0.42);
+  --success-text: #6ee7b7;
+  --warning-surface: rgba(120, 53, 15, 0.34);
+  --warning-border: rgba(245, 158, 11, 0.45);
+  --warning-text: #fcd34d;
+  --danger-surface: rgba(136, 19, 55, 0.36);
+  --danger-border: rgba(244, 63, 94, 0.45);
+  --danger-text: #fda4af;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ==========================================================================
+   GLOBAL DARK MODE THEME SYSTEM OVERRIDES (WCAG AA + TOKENIZED)
+   Resume A4 Paper ([data-resume-content] & .resume-root-container) ALWAYS
+   stays bright #ffffff paper with #0f172a ink.
+   ========================================================================== */
+
+.dark body {
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
+/* White & Light Surface Containers (including opacity modifiers /95, /90, /80 without hitting -500 classes) */
+.dark .bg-white:not(.bg-white-keep):not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-white/"]:not(.bg-white-keep):not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  background-color: var(--card) !important;
+  color: var(--text-primary);
+  border-color: var(--border) !important;
+}
+
+.dark .bg-slate-50:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-slate-50/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-gray-50:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-gray-50/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  background-color: var(--surface-input) !important;
+  color: var(--text-primary);
+}
+
+.dark .bg-slate-100:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-slate-100/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-gray-100:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-gray-100/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  background-color: var(--surface-elevated) !important;
+  color: var(--text-primary);
+}
+
+.dark .bg-slate-200:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-slate-200/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-gray-200:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-gray-200/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  background-color: var(--surface-interactive) !important;
+  color: var(--text-primary);
+}
+
+/* Neutralize Pastel / White Light-Mode Section Gradients (About Hero, Contact Hero, Stat Boxes, ATS Header) */
+.dark [class*="bg-gradient-to-"].via-white:not([data-resume-content]):not(.resume-root-container),
+.dark [class*="bg-gradient-to-"].from-blue-50:not([data-resume-content]):not(.resume-root-container),
+.dark [class*="bg-gradient-to-"].from-blue-100:not([data-resume-content]):not(.resume-root-container),
+.dark [class*="bg-gradient-to-"].from-indigo-50:not([data-resume-content]):not(.resume-root-container),
+.dark [class*="bg-gradient-to-"].from-slate-50:not([data-resume-content]):not(.resume-root-container),
+.dark [class*="bg-gradient-to-"].from-gray-50:not([data-resume-content]):not(.resume-root-container) {
+  background-image: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #171f36 100%) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary);
+}
+
+/* Pastel Tinted Containers & Semantic Badges (Info, Success, Warning, Violet — strictly -50/-100, never -500) */
+.dark .bg-blue-50:not([class*="bg-gradient"]):not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-blue-50/"]:not([class*="bg-gradient"]):not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-blue-100:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-blue-100/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-indigo-50:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-indigo-50/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-indigo-100:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-indigo-100/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-violet-50:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-violet-50/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  background-color: var(--info-surface) !important;
+  border-color: var(--info-border) !important;
+}
+
+.dark .bg-emerald-50:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-emerald-50/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-emerald-100:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-emerald-100/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-emerald-200:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-emerald-200/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-green-50:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-green-100:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  background-color: var(--success-surface) !important;
+  border-color: var(--success-border) !important;
+}
+
+.dark .bg-amber-50:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-amber-50/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-amber-100:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-amber-200:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark [class*="bg-amber-200/"]:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-orange-100:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  background-color: rgba(120, 53, 15, 0.45) !important;
+  border-color: var(--warning-border) !important;
+}
+
+.dark .bg-purple-50:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .bg-purple-100:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  background-color: rgba(88, 28, 135, 0.32) !important;
+  border-color: rgba(168, 85, 247, 0.42) !important;
+}
+
+/* Text Visibility Overrides in Dark Mode (>= 4.5:1 AA against dark surfaces) */
+.dark .text-slate-900:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *):not(.text-slate-950),
+.dark .text-gray-900:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-neutral-900:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  color: var(--text-primary) !important;
+}
+
+.dark .text-slate-800:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-gray-800:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  color: #f1f5f9 !important;
+}
+
+.dark .text-slate-700:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-gray-700:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  color: var(--text-secondary) !important;
+}
+
+.dark .text-slate-600:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-gray-600:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  color: var(--text-secondary) !important;
+}
+
+.dark .text-slate-500:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-gray-500:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  color: var(--text-muted) !important;
+}
+
+/* Semantic Text Contrast Boosts on Dark Backgrounds */
+.dark .text-blue-600:not([class*="from-"]):not(.bg-clip-text):not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-blue-700:not([class*="from-"]):not(.bg-clip-text):not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-blue-800:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-blue-900:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  color: var(--info-text) !important;
+}
+
+.dark .text-indigo-600:not([class*="from-"]):not(.bg-clip-text):not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-indigo-700:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-indigo-800:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-indigo-950:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-violet-600:not([class*="from-"]):not(.bg-clip-text):not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-violet-700:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-violet-800:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  color: #a5b4fc !important;
+}
+
+.dark .text-purple-600:not([class*="from-"]):not(.bg-clip-text):not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-purple-700:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-purple-800:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  color: #c084fc !important;
+}
+
+.dark .text-emerald-600:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-emerald-700:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-emerald-800:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-emerald-900:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-emerald-950:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-green-600:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-green-700:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  color: var(--success-text) !important;
+}
+
+.dark .text-amber-600:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-amber-700:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-amber-800:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-amber-900:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-amber-950:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .text-orange-600:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  color: var(--warning-text) !important;
+}
+
+/* Preserve Dark Ink on Bright Gold/Amber Solid Buttons & Promotional Ribbons */
+.dark [class*="from-amber-400"] .text-slate-950,
+.dark [class*="from-amber-400"].text-slate-950,
+.dark [class*="bg-amber-400"].text-slate-950 {
+  color: #020617 !important;
+}
+
+/* Border & Divider Contrasts in Dark Mode */
+.dark .border-slate-200:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .border-gray-200:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .border-slate-100:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .border-slate-300:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .border-gray-300:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .divide-slate-100 > * + *,
+.dark .divide-slate-200 > * + * {
+  border-color: var(--border) !important;
+}
+
+.dark .border-amber-200:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark .border-amber-300:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  border-color: var(--warning-border) !important;
+}
+
+/* Form Inputs, Textareas, & Selects in Dark Mode */
+.dark input:not([type="color"]):not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark textarea:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *),
+.dark select:not([data-resume-content]):not([data-resume-content] *):not(.resume-root-container):not(.resume-root-container *) {
+  background-color: var(--surface-input) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25) !important;
+}
+
+/* Header & Navbars in Dark Mode (never target <header> inside A4 resume templates) */
+.dark header:not([data-resume-content] *):not(.resume-root-container *),
+.dark nav:not([data-resume-content] *):not(.resume-root-container *) {
+  background-color: rgba(11, 17, 32, 0.95) !important;
+  border-color: var(--border) !important;
+}
+
+/* Ensure Physical A4 Print Sheet Remains Crisp Real White for ATS Recruiter Preview */
+[data-resume-content],
+.resume-root-container {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+[data-resume-content],
+.resume-root-container {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 8px 10px -6px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-resume-content] *,
+.resume-root-container * {
+  border-color: inherit;
+}
+
+/* ==========================================================================
+   COLOR PSYCHOLOGY THEME & BUTTON CONTRAST GUARANTEES
+   ========================================================================== */
+
+/* 1. Primary & Colored Buttons - ALWAYS GUARANTEED WHITE TEXT (skip explicit white-surface CTAs) */
+.btn-primary:not(.bg-white):not(.bg-white-keep):not(.cta-white-btn),
+button.btn-primary:not(.bg-white):not(.bg-white-keep):not(.cta-white-btn),
+[data-theme-btn="primary"]:not(.bg-white):not(.bg-white-keep),
+.btn-nav-next,
+button.bg-blue-600,
+button.bg-blue-700,
+button.bg-indigo-600,
+button.bg-purple-600,
+button.bg-red-600,
+button.bg-emerald-600,
+.text-white-force {
+  color: #ffffff !important;
+}
+
+.btn-primary:not(.bg-white):not(.bg-white-keep):not(.cta-white-btn) span,
+.btn-primary:not(.bg-white):not(.bg-white-keep):not(.cta-white-btn) svg,
+.btn-nav-next span,
+.btn-nav-next svg,
+button.bg-blue-600 span,
+button.bg-blue-600 svg,
+button.bg-blue-700 span,
+button.bg-blue-700 svg {
+  color: #ffffff !important;
+}
+
+.cta-white-btn,
+button.cta-white-btn,
+.dark .cta-white-btn,
+.dark button.cta-white-btn {
+  background-color: #ffffff !important;
+  color: #1d4ed8 !important;
+  border: 2px solid #ffffff !important;
+}
+
+.cta-white-btn span,
+.cta-white-btn svg,
+.dark .cta-white-btn span,
+.dark .cta-white-btn svg {
+  color: #1d4ed8 !important;
+}
+
+.cta-white-btn:hover,
+button.cta-white-btn:hover,
+.dark .cta-white-btn:hover,
+.dark button.cta-white-btn:hover {
+  background-color: #eff6ff !important;
+  color: #1e40af !important;
+}
+
+.cta-white-btn:hover span,
+.cta-white-btn:hover svg,
+.dark .cta-white-btn:hover span,
+.dark .cta-white-btn:hover svg {
+  color: #1e40af !important;
+}
+
+.cta-outline-hero,
+button.cta-outline-hero,
+.dark .cta-outline-hero,
+.dark button.cta-outline-hero {
+  background-color: rgba(15, 23, 42, 0.32) !important;
+  color: #ffffff !important;
+  border: 2px solid rgba(255, 255, 255, 0.9) !important;
+}
+
+.cta-outline-hero span,
+.cta-outline-hero svg,
+.dark .cta-outline-hero span,
+.dark .cta-outline-hero svg {
+  color: #ffffff !important;
+}
+
+.cta-outline-hero:hover,
+button.cta-outline-hero:hover,
+.dark .cta-outline-hero:hover,
+.dark button.cta-outline-hero:hover {
+  background-color: #ffffff !important;
+  color: #1d4ed8 !important;
+}
+
+.cta-outline-hero:hover span,
+.cta-outline-hero:hover svg,
+.dark .cta-outline-hero:hover span,
+.dark .cta-outline-hero:hover svg {
+  color: #1d4ed8 !important;
+}
+
+/* 2. Outline & Secondary Buttons - LIGHT + DARK MODE COMPATIBLE */
+.btn-outline,
+button.btn-outline {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+.btn-outline span,
+.btn-outline svg {
+  color: #0f172a !important;
+}
+
+.btn-outline:hover,
+button.btn-outline:hover {
+  color: #2563eb !important;
+  background-color: #eff6ff !important;
+  border-color: #2563eb !important;
+}
+
+.btn-outline:hover span,
+.btn-outline:hover svg {
+  color: #2563eb !important;
+}
+
+.dark .btn-outline,
+.dark button.btn-outline {
+  color: var(--text-primary) !important;
+  background-color: var(--surface-elevated) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.dark .btn-outline span,
+.dark .btn-outline svg {
+  color: var(--text-primary) !important;
+}
+
+.dark .btn-outline:hover,
+.dark button.btn-outline:hover {
+  color: #93c5fd !important;
+  background-color: var(--surface-interactive) !important;
+  border-color: #60a5fa !important;
+}
+
+.dark .btn-outline:hover span,
+.dark .btn-outline:hover svg {
+  color: #93c5fd !important;
+}
+
+.btn-secondary,
+button.btn-secondary {
+  color: #0f172a !important;
+  background-color: #f1f5f9 !important;
+}
+
+.btn-secondary span,
+.btn-secondary svg {
+  color: #0f172a !important;
+}
+
+.dark .btn-secondary,
+.dark button.btn-secondary {
+  color: var(--text-primary) !important;
+  background-color: var(--surface-interactive) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.dark .btn-secondary span,
+.dark .btn-secondary svg {
+  color: var(--text-primary) !important;
+}
+
+/* 3. Gradient Text Clips - ALWAYS PRESERVE VIBRANT GRADIENT TEXT */
+.bg-clip-text {
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* 4. Form Controls - HIGH CONTRAST & LEGIBLE IN LIGHT + DARK */
+html:not(.dark) input:not(footer input):not([type="color"]),
+html:not(.dark) textarea,
+html:not(.dark) select {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+
+footer input {
+  color: #ffffff !important;
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+/* 5. Top Navbar Links - ALWAYS CRISP & READABLE */
+.nav-link {
+  color: #334155;
+  transition: all 0.15s ease-in-out;
+}
+.nav-link:hover {
+  color: #2563eb;
+}
+.nav-link-active {
+  color: #1d4ed8 !important;
+  background-color: #eff6ff !important;
+  font-weight: 700 !important;
+}
+
+.dark .nav-link {
+  color: var(--text-secondary);
+}
+.dark .nav-link:hover {
+  color: #ffffff;
+}
+.dark .nav-link-active {
+  color: #93c5fd !important;
+  background-color: rgba(30, 58, 138, 0.45) !important;
+}
+
+/* Custom scrollbar styles */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced focus styles */
+*:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Improved selection styles */
+::selection {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Loading animation keyframes */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite ease-in-out;
+}
+
+/* Modal animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Print Styles for A4 Resume */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+
+  body {
+    font-size: 11px;
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Hide non-printable elements */
+  .no-print,
+  nav,
+  button:not(.print-button),
+  .sidebar,
+  [role="navigation"],
+  [role="complementary"],
+  header:not(.resume-header),
+  footer:not(.resume-footer) {
+    display: none !important;
+  }
+
+  /* Ensure resume content is visible */
+  .resume-preview,
+  .resume-container {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    page-break-after: auto;
+  }
+
+  /* Page break rules */
+  .job,
+  .project,
+  .education-item {
+    page-break-inside: avoid;
+  }
+
+  .section {
+    page-break-inside: avoid;
+  }
+
+  /* Prevent orphans and widows */
+  p, h1, h2, h3, h4, h5, h6 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Links */
+  a {
+    text-decoration: none;
+    color: #000000 !important;
+  }
+
+  /* Remove shadows and unnecessary decorations */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}

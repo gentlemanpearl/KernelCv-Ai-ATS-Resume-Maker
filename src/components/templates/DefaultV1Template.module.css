@@ -1,0 +1,279 @@
+/* A4 Print Optimized Resume Template - Clean Professional / ATS-Safe Classic */
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+.container {
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 14mm 16mm;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow: visible;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Header Section */
+.header {
+  text-align: center;
+  border-bottom: 1.5px solid #4f46e5;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.name {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.3px;
+}
+
+.targetRole {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4f46e5;
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.contactLine {
+  margin-top: 6px;
+  font-size: 11px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #4b5563;
+}
+
+.contactLineTwoLine {
+  margin-top: 6px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.contactItem {
+  white-space: nowrap;
+}
+
+.separator {
+  margin: 0 4px;
+  color: #94a3b8;
+}
+
+.link {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.linkIcon {
+  font-size: 13px;
+  margin: 0 2px;
+}
+
+/* Section Headings */
+.sectionHeading {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #0f172a;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 3px;
+  margin-top: 14px;
+  margin-bottom: 7px;
+}
+
+.section {
+  margin-bottom: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Summary */
+.summaryText {
+  text-align: justify;
+  line-height: 1.5;
+  margin: 0;
+  color: #374151;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Technical Skills */
+.technicalSkills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technicalSkills li {
+  margin-bottom: 4px;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.45;
+  color: #374151;
+}
+
+.skillCategory {
+  font-weight: bold;
+  color: #111827;
+  min-width: 120px;
+}
+
+/* Experience / Job */
+.job {
+  margin-bottom: 10px;
+}
+
+.job:last-child {
+  margin-bottom: 0;
+}
+
+.jobHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3px;
+}
+
+.jobLeft {
+  flex: 1;
+}
+
+.company {
+  font-weight: bold;
+  font-size: 11.5px;
+  color: #0f172a;
+}
+
+.role {
+  font-weight: 600;
+  font-size: 11px;
+  color: #374151;
+  font-style: italic;
+}
+
+.jobRight {
+  text-align: right;
+  font-size: 10.5px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.location {
+  color: #64748b;
+  font-size: 10.5px;
+}
+
+.bullets {
+  margin: 3px 0 0 0;
+  padding-left: 18px;
+  list-style-type: disc;
+}
+
+.bullets li {
+  margin-bottom: 2.5px;
+  line-height: 1.45;
+  color: #374151;
+}
+
+/* Projects */
+.project {
+  margin-bottom: 9px;
+}
+
+.project:last-child {
+  margin-bottom: 0;
+}
+
+.projectHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2px;
+}
+
+.projectName {
+  font-weight: bold;
+  font-size: 11.5px;
+  color: #0f172a;
+}
+
+.projectTech {
+  font-size: 10.5px;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Education */
+.eduItem {
+  margin-bottom: 8px;
+}
+
+.eduItem:last-child {
+  margin-bottom: 0;
+}
+
+.eduHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.school {
+  font-weight: bold;
+  font-size: 11.5px;
+  color: #0f172a;
+}
+
+.degree {
+  font-size: 11px;
+  color: #374151;
+}
+
+.eduRight {
+  text-align: right;
+  font-size: 10.5px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  .container {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}

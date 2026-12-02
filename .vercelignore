@@ -1,0 +1,13 @@
+# Exclude local secrets, ephemeral test stores, and build caches from Vercel CLI uploads
+.env
+.env.local
+.env.*.local
+.data
+.next
+node_modules
+.cursor
+.early.coverage
+Dockerfile
+docker-compose.yml
+*.log
+*.tsbuildinfo
